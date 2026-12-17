@@ -22,45 +22,39 @@
     </nav>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-10 grow w-full">
+  <main class="max-w-4xl mx-auto px-4 py-10 flex-grow w-full">
     <a href="lieux.html" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-700 hover:text-emerald-900 mb-6 focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded">
       &larr; Retour à la liste des lieux
     </a>
 
     <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <img
-        src="https://www.directtriphub.com/static/images/places/1662/ile-de-goree/main.jpg"
-        alt="Île de Gorée"
-        class="w-full h-64 md:h-96 object-cover"
-      />
+      <img id="lieu-image" src="" alt="" class="w-full h-64 md:h-96 object-cover" />
 
       <div class="p-6 md:p-8">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-          <span class="text-xs font-semibold uppercase tracking-wide text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
-            Culture
-          </span>
-          <span class="text-sm text-slate-500">
-            Baie de Dakar — Embarcadère du Port Autonome
-          </span>
+          <span id="lieu-categorie" class="text-xs font-semibold uppercase tracking-wide px-3 py-1 rounded-full"></span>
+          <span id="lieu-adresse" class="text-sm text-slate-500"></span>
         </div>
 
-        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">
-          Île de Gorée
-        </h1>
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <h1 id="lieu-nom" class="text-3xl md:text-4xl font-extrabold text-slate-900"></h1>
 
-        <p class="text-slate-600 leading-relaxed mb-6">
-          Située à environ 3 kilomètres au large de Dakar, l'Île de Gorée est un haut lieu de mémoire inscrit au patrimoine mondial de l'UNESCO. Sans voitures, l'île se découvre entièrement à pied à travers ses ruelles pavées bordées de bougainvilliers et de maisons coloniales aux teintes ocre. Ne manquez pas la Maison des Esclaves, le Fort d'Estrées (Musée historique) et le sommet du Castel qui offre une vue dégagée sur l'océan Atlantique.
-        </p>
+          <!-- Bouton Favori -->
+          <button id="btn-favori" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <span id="icone-favori">☆</span>
+            <span id="texte-favori">Ajouter aux favoris</span>
+          </button>
+        </div>
+
+        <p id="lieu-description" class="text-slate-600 leading-relaxed mb-6"></p>
 
         <!-- Horaires -->
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
           <h2 class="text-sm font-bold uppercase tracking-wide text-slate-900 mb-2">
             Horaires et accès
           </h2>
-          <ul class="text-sm text-slate-600 space-y-1">
-            <li><strong>Chaloupes :</strong> Tous les jours de 06h15 à 22h30 (départs réguliers depuis le port de Dakar).</li>
-            <li><strong>Maison des Esclaves :</strong> Du mardi au dimanche, de 10h00 à 17h00.</li>
-          </ul>
+          <p id="lieu-horaires" class="text-sm text-slate-600"></p>
         </div>
 
         <div class="flex flex-wrap gap-4">
@@ -75,5 +69,118 @@
   <footer class="bg-slate-900 text-slate-400 text-sm py-6 text-center">
     <p>&copy; 2026 Dakar Découverte — TP Tailwind CSS</p>
   </footer>
+
+  <script>
+    // 1. Base de données des 6 lieux
+    const lieux = {
+      goree: {
+        nom: "Île de Gorée",
+        categorie: "Culture",
+        badgeClass: "text-emerald-700 bg-emerald-50",
+        adresse: "Baie de Dakar — Embarcadère du Port Autonome",
+        image: "https://www.directtriphub.com/static/images/places/1662/ile-de-goree/main.jpg",
+        description: "Située à environ 3 km au large de Dakar, l'Île de Gorée est un haut lieu de mémoire inscrit au patrimoine mondial de l'UNESCO. Sans voitures, l'île se découvre à pied à travers ses ruelles colorées, la Maison des Esclaves et le sommet du Castel.",
+        horaires: "Chaloupes tous les jours de 06h15 à 22h30. Maison des Esclaves : mardi au dimanche, 10h00 à 17h00."
+      },
+      renaissance: {
+        nom: "Monument de la Renaissance",
+        categorie: "Culture",
+        badgeClass: "text-emerald-700 bg-emerald-50",
+        adresse: "Ouakam, Colline des Mamelles",
+        image: "https://monumentrenaissanceafricaine.com/wp-content/uploads/2025/09/PHOTO-2025-06-10-09-48-02.jpg",
+        description: "Statue monumentale en bronze de 52 mètres perchée sur l'une des deux collines des Mamelles. Elle abrite un espace d'exposition et offre une vue panoramique à 360° sur toute la presqu'île du Cap-Vert.",
+        horaires: "Ouvert tous les jours de 09h00 à 19h00."
+      },
+      ngor: {
+        nom: "Île de Ngor",
+        categorie: "Nature",
+        badgeClass: "text-sky-700 bg-sky-50",
+        adresse: "Ngor, Dakar",
+        image: "https://www.loger-dakar.com/wp-content/uploads/2025/05/La-Baie-de-Ngor.jpeg",
+        description: "Accessible en 5 minutes de pirogue depuis la plage de Ngor, cette petite île offre des plages calmes, des spots de surf réputés, des ateliers d'artistes et des restaurants les pieds dans le sable.",
+        horaires: "Traversées en pirogue tous les jours de 08h00 à 19h00."
+      },
+      mcn: {
+        nom: "Musée des Civilisations Noires",
+        categorie: "Culture",
+        badgeClass: "text-emerald-700 bg-emerald-50",
+        adresse: "Route de l'Aéroport, Plateau",
+        image: "https://ds.static.rtbf.be/article/image/1920x1080/e/3/f/1a943b52f87b4a1038666a290c9eb1a3-1544179087.jpg",
+        description: "Inauguré en 2018, ce musée moderne célèbre l'histoire, le patrimoine et la création contemporaine des civilisations africaines à travers de vastes salles d'expositions permanentes et temporaires.",
+        horaires: "Du mardi au dimanche, de 10h00 à 19h00 (fermé le lundi)."
+      },
+      hann: {
+        nom: "Parc Forestier de Hann",
+        categorie: "Loisirs",
+        badgeClass: "text-purple-700 bg-purple-50",
+        adresse: "Hann Bel-Air, Dakar",
+        image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
+        description: "Véritable poumon vert de Dakar, le parc forestier et zoologique de Hann propose des allées ombragées, un jardin botanique, des aires de pique-nique et des espaces de détente pour toute la famille.",
+        horaires: "Ouvert tous les jours de 09h00 à 18h00."
+      },
+      soumbedioune: {
+        nom: "Village de Soumbédioune",
+        categorie: "Restauration",
+        badgeClass: "text-amber-700 bg-amber-50",
+        adresse: "Corniche Ouest, Médina",
+        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
+        description: "Lieu emblématique de la Corniche Ouest connu pour le retour coloré des pirogues de pêche en fin d'après-midi, son village artisanal et ses dibiteries et poissons grillés frais.",
+        horaires: "Tous les jours de 09h00 à 22h00 (arrivée des pirogues vers 17h00)."
+      }
+    };
+
+    // 2. Récupérer l'ID dans l'URL (par défaut : goree)
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id") || "goree";
+    const lieu = lieux[id] || lieux.goree;
+
+    // 3. Remplir la page
+    document.title = `Dakar Découverte — ${lieu.nom}`;
+    document.getElementById("lieu-image").src = lieu.image;
+    document.getElementById("lieu-image").alt = lieu.nom;
+    document.getElementById("lieu-nom").textContent = lieu.nom;
+    document.getElementById("lieu-adresse").textContent = lieu.adresse;
+    document.getElementById("lieu-description").textContent = lieu.description;
+    document.getElementById("lieu-horaires").textContent = lieu.horaires;
+
+    const badge = document.getElementById("lieu-categorie");
+    badge.textContent = lieu.categorie;
+    badge.className += " " + lieu.badgeClass;
+
+    // 4. Gestion des favoris (sauvegardés dans localStorage)
+    const btnFavori = document.getElementById("btn-favori");
+    const iconeFavori = document.getElementById("icone-favori");
+    const texteFavori = document.getElementById("texte-favori");
+
+    function getFavoris() {
+      return JSON.parse(localStorage.getItem("dakar_favoris") || "[]");
+    }
+
+    function afficherEtatFavori() {
+      const estFavori = getFavoris().includes(id);
+      if (estFavori) {
+        btnFavori.className = "inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-amber-400 bg-amber-50 text-amber-700 text-sm font-semibold transition";
+        iconeFavori.textContent = "★";
+        texteFavori.textContent = "Dans vos favoris";
+      } else {
+        btnFavori.className = "inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-sm font-semibold transition";
+        iconeFavori.textContent = "☆";
+        texteFavori.textContent = "Ajouter aux favoris";
+      }
+    }
+
+    btnFavori.addEventListener("click", () => {
+      let favoris = getFavoris();
+      if (favoris.includes(id)) {
+        favoris = favoris.filter(item => item !== id);
+      } else {
+        favoris.push(id);
+      }
+      localStorage.setItem("dakar_favoris", JSON.stringify(favoris));
+      afficherEtatFavori();
+    });
+
+    afficherEtatFavori();
+  </script>
 </body>
 </html>
